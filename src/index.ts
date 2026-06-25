@@ -41,7 +41,7 @@ async function handleEmailMeta(request: Request, env: Env): Promise<Response> {
 	});
 }
 
-async function handleSend(request: Request, env: Env): Promise<Response> {
+async function handleSend(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 	let body: {
 		from: string;
 		to: string;
@@ -64,10 +64,11 @@ async function handleSend(request: Request, env: Env): Promise<Response> {
 	}
 
 	const msgId = `<${Date.now()}.${Math.random().toString(36).slice(2)}@eos-lab.org>`;
+	const sentDate = new Date();
 
 	const mimeHeaders: string[] = [
 		`MIME-Version: 1.0`,
-		`Date: ${new Date().toUTCString()}`,
+		`Date: ${sentDate.toUTCString()}`,
 		`Message-ID: ${msgId}`,
 		`From: ${from}`,
 		`To: ${to}`,
@@ -83,6 +84,35 @@ async function handleSend(request: Request, env: Env): Promise<Response> {
 
 	try {
 		await env.boxmail.send(message);
+
+		// Store in R2 so the sent folder surfaces in R2 Explorer
+		const sentKey = `.r2-explorer/emails/sent/${sentDate.getTime()}-${crypto.randomUUID()}.json`;
+		const sentPayload = {
+			messageId: msgId,
+			from: { address: from, name: "" },
+			to: [{ address: to, name: "" }],
+			cc: cc ? cc.split(",").map((a: string) => ({ address: a.trim(), name: "" })) : [],
+			subject,
+			date: sentDate.toISOString(),
+			text,
+			html: null,
+			attachments: [],
+		};
+		ctx.waitUntil(
+			env.bucket.put(sentKey, JSON.stringify(sentPayload), {
+				customMetadata: {
+					subject,
+					from_address: from,
+					from_name: "",
+					to_address: to,
+					to_name: "",
+					has_attachments: "false",
+					read: "true",
+					timestamp: String(sentDate.getTime()),
+				},
+			})
+		);
+
 		return Response.json({ success: true, messageId: msgId });
 	} catch (err: unknown) {
 		const msg = err instanceof Error ? err.message : String(err);
@@ -98,7 +128,7 @@ export default {
 			return handleEmailMeta(request, env);
 		}
 		if (request.method === "POST" && url.pathname === "/api/send") {
-			return handleSend(request, env);
+			return handleSend(request, env, ctx);
 		}
 
 		return explorer.fetch(request, env as any, ctx);

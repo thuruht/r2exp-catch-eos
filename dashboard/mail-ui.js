@@ -214,7 +214,10 @@
   fabEl.id = 'mail-fab';
   fabEl.innerHTML = `
     <button class="mail-fab-btn" id="mail-inbox-btn" type="button" style="display:none">
-      <span class="mi">inbox</span>EMAILS
+      <span class="mi">inbox</span>INBOX
+    </button>
+    <button class="mail-fab-btn" id="mail-sent-btn" type="button" style="display:none">
+      <span class="mi">send</span>SENT
     </button>
     <button class="mail-fab-btn" id="mail-reply-btn" type="button" style="display:none">
       <span class="mi">reply</span>REPLY
@@ -323,6 +326,7 @@
 
     replyBtn.style.display = fileParams ? 'flex' : 'none';
     inboxBtn.style.display = subBucket ? 'flex' : 'none';
+    q('mail-sent-btn').style.display = subBucket ? 'flex' : 'none';
 
     if (fileParams && !fetchingMeta) {
       currentMeta = null;
@@ -335,6 +339,51 @@
       currentMeta = null;
     }
   }
+
+  // ─── Location guard (blocks R2 Explorer's *orgundefined* navigation bug) ────
+  (function guardBadNav() {
+    function isBadUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      try {
+        if (/^https?:\/\//i.test(url)) {
+          var h = new URL(url).hostname;
+          return h === 'undefined' || h === 'null' || h.endsWith('undefined') || h.endsWith('null');
+        }
+      } catch (_) {}
+      return false;
+    }
+    function recover() {
+      try {
+        history.replaceState({}, '', window.location.pathname || '/');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+      } catch (_) {}
+    }
+    // Override href setter on Location.prototype
+    try {
+      var desc = Object.getOwnPropertyDescriptor(Location.prototype, 'href');
+      if (desc && desc.set) {
+        var origSet = desc.set;
+        Object.defineProperty(Location.prototype, 'href', {
+          get: desc.get,
+          set: function (url) {
+            if (isBadUrl(url)) { setTimeout(recover, 0); return; }
+            origSet.call(this, url);
+          },
+          configurable: true,
+        });
+      }
+    } catch (_) {}
+    // Override replace() and assign()
+    try {
+      ['replace', 'assign'].forEach(function (method) {
+        var orig = Location.prototype[method];
+        Location.prototype[method] = function (url) {
+          if (isBadUrl(url)) { setTimeout(recover, 0); return; }
+          return orig.call(this, url);
+        };
+      });
+    } catch (_) {}
+  })();
 
   // ─── History interception (safe before mount — onRouteChange guards itself) ─
   const _push = history.pushState.bind(history);
@@ -459,8 +508,14 @@
     q('mail-inbox-btn').addEventListener('click', function () {
       const bucket = getEmailSubBucket();
       if (!bucket) return;
-      // Navigate via Vue Router's history: push then fire popstate so Vue picks it up
       history.pushState({}, '', '/' + bucket + '/email');
+      window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+    });
+
+    q('mail-sent-btn').addEventListener('click', function () {
+      const bucket = getEmailSubBucket();
+      if (!bucket) return;
+      history.pushState({}, '', '/' + bucket + '/email/sent');
       window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
     });
 
