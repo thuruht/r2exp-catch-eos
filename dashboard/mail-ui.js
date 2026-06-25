@@ -17,31 +17,33 @@
     .mail-fab-btn {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(10, 2, 4, 0.96);
+      gap: 7px;
+      background: #0c0108;
       color: #ff1244;
-      border: 1px solid rgba(255, 18, 68, 0.35);
+      border: 1px solid rgba(255,18,68,0.38);
       font-family: 'Share Tech Mono', monospace !important;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      padding: 9px 16px;
+      font-size: 0.75rem;
+      letter-spacing: 0.10em;
+      padding: 10px 18px;
       cursor: pointer;
       border-radius: 2px;
-      box-shadow: 0 0 18px rgba(255,18,68,0.10), 0 4px 24px rgba(0,0,0,0.6);
-      backdrop-filter: blur(12px);
-      transition: all 0.14s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+      transition: border-color 0.14s, box-shadow 0.14s;
       white-space: nowrap;
-      text-shadow: 0 0 8px rgba(255,18,68,0.4);
     }
     .mail-fab-btn:hover {
-      background: rgba(255,18,68,0.09);
       border-color: #ff1244;
-      box-shadow: 0 0 24px rgba(255,18,68,0.22), 0 4px 24px rgba(0,0,0,0.6);
+      box-shadow: 0 0 16px rgba(255,18,68,0.20), 0 4px 20px rgba(0,0,0,0.7);
+    }
+    .mail-fab-btn:focus-visible {
+      outline: 2px solid #ff1244;
+      outline-offset: 2px;
     }
     .mail-fab-btn .mi {
       font-family: 'Material Icons' !important;
       font-size: 15px;
       line-height: 1;
+      opacity: 0.85;
     }
 
     #mail-panel {
@@ -49,18 +51,16 @@
       bottom: 0;
       right: 24px;
       z-index: 9991;
-      width: 500px;
+      width: 520px;
       max-width: calc(100vw - 48px);
-      background: rgba(12,1,4,0.98);
-      border: 1px solid rgba(255,18,68,0.22);
+      background: #0c0108;
+      border: 1px solid rgba(255,18,68,0.28);
       border-bottom: none;
-      border-radius: 2px 2px 0 0;
-      box-shadow: 0 -4px 60px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,18,68,0.06),
-                  inset 0 0 60px rgba(255,18,68,0.025);
+      border-radius: 3px 3px 0 0;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.80);
       display: flex;
       flex-direction: column;
-      max-height: 70vh;
-      backdrop-filter: blur(20px);
+      max-height: 72vh;
     }
     #mail-panel.is-minimized #mail-form { display: none; }
     #mail-panel.is-minimized { max-height: none; }
@@ -69,9 +69,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 14px;
-      background: rgba(255,18,68,0.05);
-      border-bottom: 1px solid rgba(255,18,68,0.14);
+      padding: 10px 16px;
+      background: rgba(255,18,68,0.06);
+      border-bottom: 1px solid rgba(255,18,68,0.18);
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
@@ -80,24 +80,24 @@
       font-family: 'Orbitron','Share Tech Mono',monospace !important;
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       color: #ff1244;
-      text-shadow: 0 0 10px rgba(255,18,68,0.45);
     }
-    #mail-panel-header-btns { display: flex; gap: 4px; }
+    #mail-panel-header-btns { display: flex; gap: 2px; }
     .mail-hdr-btn {
       background: transparent;
       border: none;
-      color: rgba(255,18,68,0.45);
+      color: rgba(255,18,68,0.60);
       font-family: 'Share Tech Mono',monospace !important;
       font-size: 0.85rem;
       cursor: pointer;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 2px;
       line-height: 1;
       transition: color 0.1s;
     }
     .mail-hdr-btn:hover { color: #ff1244; }
+    .mail-hdr-btn:focus-visible { outline: 1px solid rgba(255,18,68,0.5); }
 
     #mail-form {
       display: flex;
@@ -107,36 +107,39 @@
     }
     .mail-row {
       display: grid;
-      grid-template-columns: 52px 1fr;
+      grid-template-columns: 60px 1fr;
       align-items: center;
-      border-bottom: 1px solid rgba(255,18,68,0.08);
-      min-height: 36px;
+      border-bottom: 1px solid rgba(255,18,68,0.09);
+      min-height: 38px;
       flex-shrink: 0;
     }
     .mail-row label {
       font-family: 'Share Tech Mono',monospace !important;
-      font-size: 0.60rem;
-      letter-spacing: 0.14em;
-      color: rgba(122,74,82,0.85);
-      padding-left: 14px;
+      font-size: 0.68rem;
+      letter-spacing: 0.10em;
+      color: #7a5565;
+      padding-left: 16px;
     }
     .mail-row input {
       background: transparent;
       border: none;
       outline: none;
-      color: #ffc8d0;
+      color: #ede5e8;
       font-family: 'Share Tech Mono',monospace !important;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       caret-color: #ff1244;
-      padding: 8px 10px 8px 0;
+      padding: 9px 12px 9px 0;
       width: 100%;
     }
-    .mail-row input::placeholder { color: rgba(122,74,82,0.55); }
+    .mail-row input:focus ~ label,
+    .mail-row input:focus { color: #f5f0f2; }
+    .mail-row input::placeholder { color: #4a3038; }
+    .mail-row input:focus::placeholder { color: #6a4855; }
 
     #mail-body-wrap {
       flex: 1;
       display: flex;
-      min-height: 140px;
+      min-height: 150px;
       overflow: hidden;
     }
     #mail-body {
@@ -144,29 +147,30 @@
       background: transparent;
       border: none;
       outline: none;
-      color: #ffc8d0;
+      color: #ede5e8;
       font-family: 'Share Tech Mono',monospace !important;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       caret-color: #ff1244;
       resize: none;
-      padding: 10px 14px;
-      line-height: 1.55;
+      padding: 12px 16px;
+      line-height: 1.6;
     }
-    #mail-body::placeholder { color: rgba(122,74,82,0.45); }
+    #mail-body::placeholder { color: #4a3038; }
 
     #mail-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px;
-      border-top: 1px solid rgba(255,18,68,0.10);
+      padding: 10px 16px;
+      border-top: 1px solid rgba(255,18,68,0.12);
       flex-shrink: 0;
       gap: 10px;
     }
     #mail-status {
       font-family: 'Share Tech Mono',monospace !important;
-      font-size: 0.70rem;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      color: #7a5565;
       flex: 1;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -179,33 +183,32 @@
       align-items: center;
       gap: 5px;
       font-family: 'Share Tech Mono',monospace !important;
-      font-size: 0.70rem;
-      letter-spacing: 0.10em;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       cursor: pointer;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 2px;
-      transition: all 0.14s ease;
+      transition: border-color 0.14s, color 0.14s, box-shadow 0.14s;
     }
+    .mail-act-btn:focus-visible { outline: 2px solid #ff1244; outline-offset: 2px; }
     .mail-act-btn .mi { font-family:'Material Icons' !important; font-size:14px; line-height:1; }
     .mail-act-btn--ghost {
       background: transparent;
-      border: 1px solid rgba(255,18,68,0.14);
-      color: rgba(255,18,68,0.50);
+      border: 1px solid rgba(255,18,68,0.18);
+      color: rgba(255,18,68,0.55);
     }
-    .mail-act-btn--ghost:hover { border-color: rgba(255,18,68,0.30); color: #ff1244; }
+    .mail-act-btn--ghost:hover { border-color: rgba(255,18,68,0.40); color: #ff1244; }
     .mail-act-btn--send {
       background: transparent;
-      border: 1px solid rgba(255,18,68,0.40);
+      border: 1px solid rgba(255,18,68,0.45);
       color: #ff1244;
-      box-shadow: 0 0 10px rgba(255,18,68,0.08);
-      text-shadow: 0 0 8px rgba(255,18,68,0.35);
+      box-shadow: 0 0 12px rgba(255,18,68,0.12);
     }
     .mail-act-btn--send:hover {
-      background: rgba(255,18,68,0.09);
       border-color: #ff1244;
-      box-shadow: 0 0 18px rgba(255,18,68,0.22);
+      box-shadow: 0 0 20px rgba(255,18,68,0.25);
     }
-    .mail-act-btn--send:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mail-act-btn--send:disabled { opacity: 0.40; cursor: not-allowed; box-shadow: none; }
   `;
   document.head.appendChild(styleEl);
 
@@ -300,9 +303,9 @@
     return m ? { bucket: m[1], folder: m[2], file: m[3] } : null;
   }
 
-  // Returns bucket name when on any email sub-route (folder or file level)
+  // Returns bucket name when on any email route (home, folder, or file level)
   function getEmailSubBucket() {
-    const m = window.location.pathname.match(/^\/([^/]+)\/email\/[^/]+/);
+    const m = window.location.pathname.match(/^\/([^/]+)\/email(?:\/|$)/);
     return m ? m[1] : null;
   }
 
@@ -323,8 +326,10 @@
 
     const fileParams = getEmailFileParams();
     const subBucket = getEmailSubBucket();
+    // Only show REPLY on received emails (not in the sent folder)
+    const isReplyable = fileParams && fileParams.folder !== 'sent';
 
-    replyBtn.style.display = fileParams ? 'flex' : 'none';
+    replyBtn.style.display = isReplyable ? 'flex' : 'none';
     inboxBtn.style.display = subBucket ? 'flex' : 'none';
     q('mail-sent-btn').style.display = subBucket ? 'flex' : 'none';
 
@@ -508,7 +513,7 @@
     q('mail-inbox-btn').addEventListener('click', function () {
       const bucket = getEmailSubBucket();
       if (!bucket) return;
-      history.pushState({}, '', '/' + bucket + '/email');
+      history.pushState({}, '', '/' + bucket + '/email/inbox');
       window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
     });
 
