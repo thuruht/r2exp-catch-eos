@@ -2,8 +2,9 @@
 	"compatibility_date": "2025-10-08",
 	"main": "src/index.ts",
 	"name": "r2exp-catch-eos",
+	"workers_dev": false,
 	"assets": {
-		"directory": "node_modules/r2-explorer/dashboard",
+		"directory": "./dashboard",
 		"binding": "ASSETS",
 		"html_handling": "auto-trailing-slash",
 		"not_found_handling": "single-page-application"
@@ -13,6 +14,11 @@
 			"binding": "bucket",
 			"bucket_name": "catch-eos-bucket",
 			"preview_bucket_name": "catch-eos-bucket"
+		}
+	],
+	"send_email": [
+		{
+			"name": "boxmail"
 		}
 	],
 	"observability": {

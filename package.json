@@ -16,11 +16,11 @@
 		"publish": true
 	},
 	"dependencies": {
-		"r2-explorer": "1.1.10"
+		"r2-explorer": "^1.2.0"
 	},
 	"devDependencies": {
 		"typescript": "5.9.3",
-		"wrangler": "4.88.0"
+		"wrangler": "^4.88.0"
 	},
 	"private": true,
 	"scripts": {
